@@ -175,4 +175,6 @@ INSERT INTO book_genre (book_id, genre_id) VALUES (20, 16);
 INSERT INTO book_genre (book_id, genre_id) VALUES (20, 50);
 INSERT INTO book_genre (book_id, genre_id) VALUES (20, 58);
 
+
+
 COMMIT;
