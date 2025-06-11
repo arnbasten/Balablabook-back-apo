@@ -4,6 +4,7 @@ import { getAllBooks } from '../models/book.model';
 //
 export const getBooks = async (req: Request, res: Response) => {
   // TODO: Return books, with support for 
+  
   // /books?order=random&count=6
   const order = req.query.order as string;
   const count = parseInt(req.query.count as string) || 10;
