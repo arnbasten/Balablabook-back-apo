@@ -1,29 +1,31 @@
-import { Request, Response } from 'express';
-import { getAllBooks } from '../models/book.model';
-
-//
+// src/controllers/book.controller.ts
+import { Request, Response, NextFunction } from 'express';
+import { getAllBooks, findBookById } from '../models/book.model';
 export const getBooks = async (req: Request, res: Response) => {
-  // TODO: Return books, with support for 
-  
   // /books?order=random&count=6
   const order = req.query.order as string;
   const count = parseInt(req.query.count as string) || 10;
-
   const books = await getAllBooks(count, order === 'random');
   console.log(books);
-
   res.status(200).json({
-    books, 
+    books,
   });
 };
-
-export const getBookById = async (req: Request, res: Response) => {
-  // TODO: Return a single book by ID
+export const getBookById = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const bookId = parseInt(req.params.id, 10);
+    const book = await findBookById(bookId);
+    if (!book) {
+      return res.status(404).json({ message: 'Book not found' });
+    }
+    res.json(book);
+  } catch (error) {
+    next(error);
+  }
 };
-
-export const updateReadingStatus = async (req: Request, res: Response) => {
-  // TODO: Update reading status of a book in a list (e.g., "toRead", "read")
-};
+export const updateReadingStatus = async (req: Request, res: Response, next: NextFunction) => {
+    // TODO: updateReadingStatus...
+}
 
 
 // index.ts => point d'entré de l'application qui appelle notre router

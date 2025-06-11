@@ -41,7 +41,7 @@ CREATE TABLE "user" (
     lastname VARCHAR(32) NOT NULL,
     firstname VARCHAR(32) NOT NULL,
     email VARCHAR(64) NOT NULL UNIQUE,
-    password VARCHAR(64) NOT NULL,
+    password VARCHAR(192) NOT NULL,
     pseudo VARCHAR(32) NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
