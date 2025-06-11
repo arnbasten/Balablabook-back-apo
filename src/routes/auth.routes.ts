@@ -1,5 +1,6 @@
 import { Router } from 'express';
 const router = Router();
+import * as authController from '../controllers/auth.controller';
 
 // POST /login
 router.post('/login',  authController.login );
@@ -8,4 +9,6 @@ router.post('/login',  authController.login );
 router.post('/register',  authController.register );
 
 export default router;
+
+
 
