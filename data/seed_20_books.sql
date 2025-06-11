@@ -74,26 +74,26 @@ INSERT INTO genre (id, label) VALUES (71, 'Sciences naturelles');
 INSERT INTO genre (id, label) VALUES (72, 'Sexualité végétale');
 INSERT INTO genre (id, label) VALUES (73, 'Sociologie');
 INSERT INTO genre (id, label) VALUES (74, 'Surréalisme');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (1, 'Apollo Remastered', 'Andy Saunders', '978-1912836799', 'Ce livre présente une collection inédite de photographies restaurées des missions Apollo...', 2022, 'Éditions du Chêne');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (2, 'Arbres. Des racines aux feuilles', 'Paul Smith', '978-2376710504', 'Paul Smith explore l''univers fascinant des arbres...', 2022, 'Éditions Flammarion');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (3, 'Musicanimale. Le grand bestiaire sonore', 'Collectif', '978-2376710511', 'Ce catalogue explore la relation entre les sons animaux et la musique humaine...', 2022, 'Gallimard');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (4, 'Sexus Botanicus', 'Joanne Anton', '978-2376710528', 'Joanne Anton explore la sexualité des plantes...', 2022, 'Éditions du Chêne');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (5, 'Images de France. Rêver la France de la préhistoire à nos jours', 'Léonard Dauphant', '978-2376710535', 'Léonard Dauphant retrace l''histoire de la France à travers des images...', 2022, 'Éditions du Chêne');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (6, 'Histoire des Cathares - Hérésie, croisade, inquisition du XIe au XIVe siècle', 'Michel Roquebert', '978-2262018948', 'Michel Roquebert offre une étude approfondie du mouvement cathare...', 1999, 'Éditions Perrin');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (7, 'Histoire politique de la France: La 4ème République 1944-1958', 'Jean-Pierre Rioux', '978-2857045021', 'Jean-Pierre Rioux analyse la IVe République française...', 1997, 'Éditions du Seuil');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (8, 'Histoire du métissage', 'Pascal Blanchard', '978-2732430478', 'Pascal Blanchard explore l''histoire du métissage...', 2006, 'Éditions La Découverte');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (9, 'La Civilisation du phoque', 'Paul-Émile Victor', '978-2376710542', 'Paul-Émile Victor partage ses expériences parmi les peuples inuit...', 2022, 'Éditions du Chêne');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (10, 'L’Archipel malais', 'Alfred Russel Wallace', '978-2376710559', 'Wallace relate ses explorations dans l''archipel malais...', 2022, 'Éditions Plume de Carotte');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (11, 'Boussole', 'Mathias Énard', '978-2330053123', 'Franz Ritter revisite ses souvenirs d''Orient...', 2015, 'Actes Sud');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (12, 'Le Garçon', 'Marcus Malte', '978-2843047602', 'Ce roman suit la vie d''un garçon muet...', 2016, 'Éditions Zulma');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (13, 'Ça raconte Sarah', 'Pauline Delabroy-Allard', '978-2707344755', 'Une jeune enseignante rencontre Sarah...', 2018, 'Éditions de Minuit');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (14, 'L''Inconsolé', 'Kazuo Ishiguro', '978-2702126622', 'Ryder, pianiste célèbre, arrive dans une ville pour un concert...', 1995, 'Calmann-Lévy');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (15, 'Le Bel âge de Miss Brodie', 'Muriel Spark', '978-2221049068', 'Miss Brodie, enseignante charismatique, influence ses élèves...', 1961, 'Éditions Robert Laffont');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (16, 'Le Cri du peuple', 'Jean Vautrin (scénario), Jacques Tardi (dessin)', '978-2203390002', 'Chronique de la Commune de Paris à travers une enquête policière...', 2001, 'Éditions Casterman');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (17, 'Vent des dieux - Tome 14 : Les paradis perdus', 'Philippe Adamov', '978-2723433211', 'Aventures épiques dans le Japon médiéval...', 2003, 'Éditions Glénat');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (18, 'Gaston n°3. Gare aux gaffes du gars gonflé', 'André Franquin', '978-2277331261', 'Nouvelles péripéties humoristiques de Gaston Lagaffe...', 1995, 'Éditions Dupuis');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (19, 'Carmen Cru, l''intégrale Tome 2 - La Vioque de Choc', 'Lelong', '978-2858153619', 'Portrait acide d''une vieille dame acariâtre...', 2003, 'Éditions Fluide Glacial');
-INSERT INTO book (id, title, author, isbn, description, published_year, edition) VALUES (20, 'Iriacynthe', 'Jean-Claude Servais', '978-2203338448', 'Conte poétique inspiré des légendes celtiques...', 1992, 'Éditions Casterman');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (1, 'Apollo Remastered', '978-1912836799', 'Ce livre présente une collection inédite de photographies restaurées des missions Apollo...', 2022, 'Éditions du Chêne');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (2, 'Arbres. Des racines aux feuilles', '978-2376710504', 'Paul Smith explore l''univers fascinant des arbres...', 2022, 'Éditions Flammarion');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (3, 'Musicanimale. Le grand bestiaire sonore', '978-2376710511', 'Ce catalogue explore la relation entre les sons animaux et la musique humaine...', 2022, 'Gallimard');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (4, 'Sexus Botanicus', '978-2376710528', 'Joanne Anton explore la sexualité des plantes...', 2022, 'Éditions du Chêne');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (5, 'Images de France. Rêver la France de la préhistoire à nos jours', '978-2376710535', 'Léonard Dauphant retrace l''histoire de la France à travers des images...', 2022, 'Éditions du Chêne');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (6, 'Histoire des Cathares - Hérésie, croisade, inquisition du XIe au XIVe siècle', '978-2262018948', 'Michel Roquebert offre une étude approfondie du mouvement cathare...', 1999, 'Éditions Perrin');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (7, 'Histoire politique de la France: La 4ème République 1944-1958', '978-2857045021', 'Jean-Pierre Rioux analyse la IVe République française...', 1997, 'Éditions du Seuil');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (8, 'Histoire du métissage', '978-2732430478', 'Pascal Blanchard explore l''histoire du métissage...', 2006, 'Éditions La Découverte');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (9, 'La Civilisation du phoque', '978-2376710542', 'Paul-Émile Victor partage ses expériences parmi les peuples inuit...', 2022, 'Éditions du Chêne');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (10, 'L’Archipel malais', '978-2376710559', 'Wallace relate ses explorations dans l''archipel malais...', 2022, 'Éditions Plume de Carotte');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (11, 'Boussole', '978-2330053123', 'Franz Ritter revisite ses souvenirs d''Orient...', 2015, 'Actes Sud');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (12, 'Le Garçon', '978-2843047602', 'Ce roman suit la vie d''un garçon muet...', 2016, 'Éditions Zulma');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (13, 'Ça raconte Sarah', '978-2707344755', 'Une jeune enseignante rencontre Sarah...', 2018, 'Éditions de Minuit');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (14, 'L''Inconsolé', '978-2702126622', 'Ryder, pianiste célèbre, arrive dans une ville pour un concert...', 1995, 'Calmann-Lévy');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (15, 'Le Bel âge de Miss Brodie', '978-2221049068', 'Miss Brodie, enseignante charismatique, influence ses élèves...', 1961, 'Éditions Robert Laffont');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (16, 'Le Cri du peuple', '978-2203390002', 'Chronique de la Commune de Paris à travers une enquête policière...', 2001, 'Éditions Casterman');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (17, 'Vent des dieux - Tome 14 : Les paradis perdus', '978-2723433211', 'Aventures épiques dans le Japon médiéval...', 2003, 'Éditions Glénat');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (18, 'Gaston n°3. Gare aux gaffes du gars gonflé', '978-2277331261', 'Nouvelles péripéties humoristiques de Gaston Lagaffe...', 1995, 'Éditions Dupuis');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (19, 'Carmen Cru, l''intégrale Tome 2 - La Vioque de Choc', '978-2858153619', 'Portrait acide d''une vieille dame acariâtre...', 2003, 'Éditions Fluide Glacial');
+INSERT INTO book (id, title, isbn, description, published_year, edition) VALUES (20, 'Iriacynthe', '978-2203338448', 'Conte poétique inspiré des légendes celtiques...', 1992, 'Éditions Casterman');
 INSERT INTO book_genre (book_id, genre_id) VALUES (1, 8);
 INSERT INTO book_genre (book_id, genre_id) VALUES (1, 55);
 INSERT INTO book_genre (book_id, genre_id) VALUES (1, 34);
@@ -174,5 +174,29 @@ INSERT INTO book_genre (book_id, genre_id) VALUES (20, 5);
 INSERT INTO book_genre (book_id, genre_id) VALUES (20, 16);
 INSERT INTO book_genre (book_id, genre_id) VALUES (20, 50);
 INSERT INTO book_genre (book_id, genre_id) VALUES (20, 58);
+
+-- Insertion des auteurs dans la table 'author'
+INSERT INTO author (lastname, firstname) VALUES ('Saunders', 'Andy');
+INSERT INTO author (lastname, firstname) VALUES ('Smith', 'Paul');
+INSERT INTO author (lastname, firstname) VALUES ('Collectif', '-');  
+INSERT INTO author (lastname, firstname) VALUES ('Anton', 'Joanne');
+INSERT INTO author (lastname, firstname) VALUES ('Dauphant', 'Léonard');
+INSERT INTO author (lastname, firstname) VALUES ('Roquebert', 'Michel');
+INSERT INTO author (lastname, firstname) VALUES ('Rioux', 'Jean-Pierre');
+INSERT INTO author (lastname, firstname) VALUES ('Blanchard', 'Pascal');
+INSERT INTO author (lastname, firstname) VALUES ('Victor', 'Paul-Émile');
+INSERT INTO author (lastname, firstname) VALUES ('Wallace', 'Alfred Russel');
+INSERT INTO author (lastname, firstname) VALUES ('Énard', 'Mathias');
+INSERT INTO author (lastname, firstname) VALUES ('Malte', 'Marcus');
+INSERT INTO author (lastname, firstname) VALUES ('Delabroy-Allard', 'Pauline');
+INSERT INTO author (lastname, firstname) VALUES ('Ishiguro', 'Kazuo');
+INSERT INTO author (lastname, firstname) VALUES ('Spark', 'Muriel');
+INSERT INTO author (lastname, firstname) VALUES ('Vautrin', 'Jean');         -- Scénariste pour 'Le Cri du peuple'
+INSERT INTO author (lastname, firstname) VALUES ('Tardi', 'Jacques');         -- Dessinateur pour 'Le Cri du peuple'
+INSERT INTO author (lastname, firstname) VALUES ('Adamov', 'Philippe');      -- Auteur de 'Vent des dieux'
+INSERT INTO author (lastname, firstname) VALUES ('Franquin', 'André');       -- Auteur de 'Gaston n°3'
+INSERT INTO author (lastname, firstname) VALUES ('Lelong', '-');              -- Auteur de 'Carmen Cru'
+INSERT INTO author (lastname, firstname) VALUES ('Servais', 'Jean-Claude');  -- Auteur de 'Iriacynthe'
+
 
 COMMIT;

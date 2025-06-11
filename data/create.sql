@@ -1,25 +1,19 @@
 
 BEGIN;
 
-DROP TABLE IF EXISTS "user", "list", "book", "author", "author_book", "genre", "book_genre", "list_book", "review";
+DROP TABLE IF EXISTS "author", "genre", "book", "list", "user", "author_book", "book_genre", "list_book", "review";
 
-CREATE TABLE "user" (
+CREATE TABLE "author" (
     id SERIAL PRIMARY KEY UNIQUE,
     lastname VARCHAR(32) NOT NULL,
     firstname VARCHAR(32) NOT NULL,
-    email VARCHAR(64) NOT NULL UNIQUE,
-    password VARCHAR(64) NOT NULL,
-    pseudo VARCHAR(32) NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE "list" (
+CREATE TABLE "genre" (
     id SERIAL PRIMARY KEY UNIQUE,
-    name VARCHAR(32) NOT NULL,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    user_id INT NOT NULL REFERENCES "user"(id)
+    label VARCHAR(64) NOT NULL
 );
 
 CREATE TABLE "book" (
@@ -34,10 +28,21 @@ CREATE TABLE "book" (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE "author" (
+CREATE TABLE "list" (
+    id SERIAL PRIMARY KEY UNIQUE,
+    name VARCHAR(32) NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    user_id INT NOT NULL REFERENCES "user"(id)
+);
+
+CREATE TABLE "user" (
     id SERIAL PRIMARY KEY UNIQUE,
     lastname VARCHAR(32) NOT NULL,
     firstname VARCHAR(32) NOT NULL,
+    email VARCHAR(64) NOT NULL UNIQUE,
+    password VARCHAR(64) NOT NULL,
+    pseudo VARCHAR(32) NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -46,11 +51,6 @@ CREATE TABLE "author_book" (
     id SERIAL PRIMARY KEY UNIQUE,
     author_id INT NOT NULL REFERENCES "author"(id),
     book_id INT NOT NULL REFERENCES "book"(id)
-);
-
-CREATE TABLE "genre" (
-    id SERIAL PRIMARY KEY UNIQUE,
-    label VARCHAR(64) NOT NULL
 );
 
 CREATE TABLE "book_genre" (
