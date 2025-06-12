@@ -4,7 +4,7 @@
     "description": "biblio online",
     "license": "ISC",
     "author": "merouane",
-    "type": "commonjs",
+    "type": "modules",
     "main": "dist/server.js",
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
