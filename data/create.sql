@@ -28,14 +28,6 @@ CREATE TABLE "book" (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE "list" (
-    id SERIAL PRIMARY KEY UNIQUE,
-    name VARCHAR(32) NOT NULL,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    user_id INT NOT NULL REFERENCES "user"(id)
-);
-
 CREATE TABLE "user" (
     id SERIAL PRIMARY KEY UNIQUE,
     lastname VARCHAR(32) NOT NULL,
@@ -45,6 +37,15 @@ CREATE TABLE "user" (
     pseudo VARCHAR(32) NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+
+CREATE TABLE "list" (
+    id SERIAL PRIMARY KEY UNIQUE,
+    name VARCHAR(32) NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    user_id INT NOT NULL REFERENCES "user"(id)
 );
 
 CREATE TABLE "author_book" (

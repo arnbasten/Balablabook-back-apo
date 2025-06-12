@@ -1,11 +1,14 @@
 // src/controllers/book.controller.ts
 import { Request, Response, NextFunction } from 'express';
 import { getAllBooks, findBookById } from '../models/book.model';
+
+
 export const getBooks = async (req: Request, res: Response) => {
-  // /books?order=random&count=6
+  // /books?count=&order=random&searchTerm=X
   const order = req.query.order as string;
   const count = parseInt(req.query.count as string) || 10;
-  const books = await getAllBooks(count, order === 'random');
+  const searchTerm = req.query.searchTerm as string || '';
+  const books = await getAllBooks(count, order === 'random', searchTerm);
   console.log(books);
   res.status(200).json({
     books,

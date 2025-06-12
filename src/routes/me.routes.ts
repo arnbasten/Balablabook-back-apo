@@ -2,6 +2,7 @@ import { Router } from 'express';
 import * as userController from '../controllers/user.controller';
 import * as listController from '../controllers/list.controller';
 import * as bookController from '../controllers/book.controller';
+
 const router = Router();
 // GET /me
 router.get('/me',  userController.getCurrentUser );

@@ -25,7 +25,7 @@ INSERT INTO genre (id, label) VALUES (22, 'Essai illustré');
 INSERT INTO genre (id, label) VALUES (23, 'Ethnographie');
 INSERT INTO genre (id, label) VALUES (24, 'Exploration');
 INSERT INTO genre (id, label) VALUES (25, 'Exploration polaire');
-INSERT deINTO genre (id, label) VALUES (26, 'Fantastique');
+INSERT INTO genre (id, label) VALUES (26, 'Fantastique');
 INSERT INTO genre (id, label) VALUES (27, 'Fiction historique');
 INSERT INTO genre (id, label) VALUES (28, 'Fiction onirique');
 INSERT INTO genre (id, label) VALUES (29, 'Fiction psychologique');
