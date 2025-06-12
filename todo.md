@@ -1,0 +1,11 @@
+- Endpoint pour afficher X livres aléatoires ✅
+- Endpoint back pour chercher des livres par le titre et la description et obtenir un résultat paginé | Inês 13/06
+- Endpoint pour voir le détail d'un livre | Viviane - 13/06
+- Endpoint pour m'inscrire | Merouane + Arnaud avec Alexis - 13/06
+- Endpoint pour me connecter | Merouane + Arnaud avec Alexis - 13/06
+- Endpoint pour créer une liste | Arnaud - 13/06
+- Endpoint pour ajouter un livre à une liste | Merouane - 13/06
+- Afficher le profil de l'utilisateur connecté | Inês et Viviane - 13/06
+- Endpoint pour supprimer un livre d'une liste | Arnaud - 16/06
+- Endpoint pour supprimer une liste | Merouane - 16/06
+- Endpoint pour modifier mes informations | Merouane + Arnaud - 17/06

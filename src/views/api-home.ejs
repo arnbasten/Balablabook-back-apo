@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      padding: 0;
+    }
+    h1 {
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    td {
+      vertical-align: top;
+    }
+    h2 {
+      margin-top: 40px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>API Home</h1>
+  <p>Welcome to the API home page!</p>
+
+  <h2>Available Endpoints</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>Endpoint</th>
+        <th>Description</th>
+        <th>Parameters</th>
+        <th>Needs Auth (JWT)</th>
+        <th>Ready</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>GET</td>
+        <td><a href="/api/books" target="_blank">/api/books</a></td>
+        <td>Retrieve a list of books. By default return maximum 10.</td>
+        <td>count: int, order: string ["random"] </td>
+        <td>No</td>
+        <td>✅</td>
+      </tr>
+      <tr>
+        <td>GET</td>
+        <td><a href="/api/books/search?keyword=seigneur" target="_blank">/api/books/search?keyword=keyword</a></td>
+        <td>Search for books by keywords in title or description. By default return maximum 10.</td>
+        <td>count: int, order: string ["random"] </td>
+        <td>No</td>
+        <td>❌</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

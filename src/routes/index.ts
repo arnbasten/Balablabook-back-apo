@@ -1,9 +1,13 @@
 import { Router } from 'express';
+
+// Routes
 import authRoutes from './auth.routes';
 import bookRoutes from './book.routes';
-import meRoutes from './me.routes';
+
 const router = Router();
+
+// Register routes
 router.use(authRoutes);
 router.use(bookRoutes);
-router.use(meRoutes);
+
 export default router;

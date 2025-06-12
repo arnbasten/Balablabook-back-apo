@@ -39,7 +39,6 @@ CREATE TABLE "user" (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-
 CREATE TABLE "list" (
     id SERIAL PRIMARY KEY UNIQUE,
     name VARCHAR(32) NOT NULL,
