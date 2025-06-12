@@ -1,14 +1,12 @@
 // src/services/author.service.ts
-import { query } from '../utils/query';
+import { client } from '../config/db';
 import { Author } from '../types/author';
-
 export const getAllAuthors = async (): Promise<Author[]> => {
-  return query<Author>('SELECT * FROM "author"');
+  return client.query<Author>('SELECT * FROM "author"');
 };
-
 export const createAuthor = async (author: Omit<Author, 'id' | 'created_at' | 'updated_at'>): Promise<Author> => {
   const { firstname, lastname } = author;
-  const result = await query<Author>(
+  const result = await client.query<Author>(
     `INSERT INTO "author" (firstname, lastname)
      VALUES ($1, $2)
      RETURNING *`,

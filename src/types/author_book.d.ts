@@ -1,7 +1,8 @@
-// src/types/author_book.d.ts
-export interface AuthorBook {
-    id: number;
-    author_id: number;
-    book_id: number;
-  }
-  
+// src/types/author.d.ts
+export interface Author {
+  id: number;
+  firstname: string;
+  lastname: string;
+  created_at: string;
+  updated_at: string;
+}

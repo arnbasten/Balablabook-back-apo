@@ -1,12 +1,6 @@
-// src/config/database.ts
-import { Sequelize } from 'sequelize';
-import dotenv from 'dotenv';
+import 'dotenv/config';
+import pg from 'pg';
 
-dotenv.config();
-
-const sequelize = new Sequelize(process.env.DATABASE_URL as string, {
-  dialect: 'postgres',
-  logging: false, // disable SQL logging
-});
-
-export default sequelize;
+// create a client
+export const client = new pg.Client(process.env.PG_URL);
+await client.connect();
