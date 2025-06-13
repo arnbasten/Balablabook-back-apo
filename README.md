@@ -25,8 +25,8 @@ DATABASE_URL=postgres://<db_username>:<db_password>@localhost:5432/<db_name>
 ## Init et Seeding de la base de données
 
 ```bash
-psql -U <db_username> -d db_name -f data/create.sql  # Et renseigner le mot de passe quand le terminal le demande
-psql -U <db_username> -d db_name -f data/seeding.sql 
+psql -U <db_username> -d <db_name> -f data/create.sql  # Et renseigner le mot de passe quand le terminal le demande
+psql -U <db_username> -d <db_name> -f data/seeding.sql 
 ```
 
 ## Démarrage du serveur

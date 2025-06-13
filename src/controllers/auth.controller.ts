@@ -1,67 +1,72 @@
-// import { Request, Response } from 'express';
-// import argon2 from 'argon2';
-// import jwt from 'jsonwebtoken';
-// import { getUserByEmail, createUser } from '../models/user.model';
+import { Request, Response } from 'express';
+import { createUser, getUserByEmail } from '../models/user.model';
+import argon2 from 'argon2';
+import jwt from 'jsonwebtoken';
+import dotenv from 'dotenv';
+dotenv.config();
 // import { User } from '../types/user';
 
-// const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
+const JWT_SECRET = process.env.JWT_SECRET;
 
-// export const register = async (req: Request, res: Response) => {
-//   const { firstname, lastname, email, password, pseudo } = req.body;
+export const register = async (req: Request, res: Response) => {
+  const { email, password, firstname, lastname, pseudo } = req.body;
 
-//   if (!firstname || !lastname || !email || !password || !pseudo) {
-//     return res.status(400).json({ message: 'Missing required fields.' });
-//   }
+  if( !email || !password || !firstname || !lastname || !pseudo) {
+    res.status(400).json({ message: 'All fields are required.' });
+  }
 
-//   try {
-//     const hashedPassword = await argon2.hash(password);
+  const userExists = await getUserByEmail(email);
 
-//     const newUser = await createUser({
-//       firstname,
-//       lastname,
-//       email,
-//       password: hashedPassword,
-//       pseudo,
-//     });
+  if( userExists ) {
+    res.status(409).json({ message: 'User already exists.' });
+  }
 
-//     const { password: _, ...userWithoutPassword } = newUser;
-//     return res.status(201).json(userWithoutPassword);
+  try {
+    const hashedPassword = await argon2.hash(password);
+    const newUser = await createUser({
+      email,
+      password: hashedPassword,
+      firstname,
+      lastname,
+      pseudo
+    });
 
-//   } catch (error: any) {
-//         // this error code indicates that the email is already in use
-//         // we could've as well used find user by email?
-//     if (error.code === '23505' && error.detail?.includes('email')) {
-//       return res.status(409).json({ message: 'User with this email already exists.' });
-//     }
+    res.status(201).json({
+      email: newUser.email,
+      firstname: newUser.firstname,
+      lastname: newUser.lastname,
+      pseudo: newUser.pseudo,
+      id: newUser.id
+    });
+  } catch (error) {
+    console.error('Error registering user:', error);
+    res.status(500).json({ message: 'Server error.' });
+  }
+};
 
-//     console.error('Error registering user:', error);
-//     return res.status(500).json({ message: 'Server error.' });
-//   }
-// };
+export const login = async (req: Request, res: Response) => {
+  const { email, password } = req.body;
 
-// export const login = async (req: Request, res: Response) => {
-//   const { email, password } = req.body;
+  if (!email || !password) {
+    res.status(400).json({ message: 'Email and password required.' });
+  }
 
-//   if (!email || !password) {
-//     return res.status(400).json({ message: 'Email and password required.' });
-//   }
+  try {
+    const user = await getUserByEmail(email);
 
-//   try {
-//     const user = await getUserByEmail(email);
+    if (!user || !(await argon2.verify(user.password, password))) {
+      res.status(401).json({ message: 'Invalid credentials.' });
+    }
 
-//     if (!user || !(await argon2.verify(user.password, password))) {
-//       return res.status(401).json({ message: 'Invalid credentials.' });
-//     }
+    const token = jwt.sign(
+      { userId: user.id, email: user.email },
+      JWT_SECRET,
+      { expiresIn: '1h' }
+    );
 
-//     const token = jwt.sign(
-//       { userId: user.id, email: user.email },
-//       JWT_SECRET,
-//       { expiresIn: '1h' }
-//     );
-
-//     return res.status(200).json({ token });
-//   } catch (error) {
-//     console.error('Error logging in:', error);
-//     return res.status(500).json({ message: 'Server error.' });
-//   }
-// };
+    res.status(200).json({ token });
+  } catch (error) {
+    console.error('Error logging in:', error);
+    res.status(500).json({ message: 'Server error.' });
+  }
+};

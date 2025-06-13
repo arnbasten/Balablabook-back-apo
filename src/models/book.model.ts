@@ -4,22 +4,26 @@ import { Book } from '../types/book';
 
 
 export const getAllBooks = async (count: number = 0, random: boolean = false, searchTerm: string): Promise<Book[]> => {
-  let query = `SELECT * FROM "book"`;
-  if(searchTerm) {
-    // TODO  : faire une requête préparée comme pour le LIMIT
-    query += ` WHERE title ILIKE '%${searchTerm}%'`; 
+  const params: unknown[] = [];
+
+  let sql = 'SELECT * FROM "book"';
+
+  if (searchTerm?.trim()) {
+    params.push(`%${searchTerm.trim()}%`);
+    sql += ` WHERE title ILIKE $${params.length}`;
   }
+
   if (random) {
-    query += ` ORDER BY RANDOM()`;
-  }
-  if(count > 0) {
-    query += ` LIMIT $1`;
+    sql += ' ORDER BY RANDOM()';
   }
 
-  console.log(query);
+  if (count && count > 0) {
+    params.push(count);
+    sql += ` LIMIT $${params.length}`;
+  }
 
-  const books = await client.query<Book>(query, count > 0 ? [count] : []);
-  return books.rows;
+  const { rows } = await client.query<Book>(sql, [params]);
+  return rows;
 }
 // export const createBook = async (data: Omit<Book, 'id' | 'created_at' | 'updated_at'>): Promise<Book> => {
 //   const { isbn, title, description, published_year, edition, picture } = data;
