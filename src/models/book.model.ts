@@ -22,7 +22,7 @@ export const getAllBooks = async (count: number = 0, random: boolean = false, se
     sql += ` LIMIT $${params.length}`;
   }
 
-  const { rows } = await client.query<Book>(sql, [params]);
+  const { rows } = await client.query<Book>(sql, params);
   return rows;
 }
 // export const createBook = async (data: Omit<Book, 'id' | 'created_at' | 'updated_at'>): Promise<Book> => {
