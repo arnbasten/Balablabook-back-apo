@@ -1,31 +1,24 @@
-
-import jwt from 'jsonwebtoken';
-
-/*
-- Endpoint pour créer une liste 
-import de la validation du token jwt bearer
-const pour 
-
-vérifier que l'utilisateur est bien identifié par jwt via omport de const register
+import { Request, Response } from 'express';
+import { createList } from '../models/list.model';
 
 
-si oui, 
-creation d'un tabeau vide reprenant les colonnes de la bdd
+export const  addList = async (req: Request, res: Response) => {
 
-si non, 
-message d'information de se connecter
-
-
-
-*/
-export async function createList(req, res) {
-    try {
-    const  = await list.creation():
-    if user connected  return  res [];
-    res.status 401('user not connected'))
-
-    catch 
+    
+}
+const newList = await createList
+addList: (req, res) => {
+    req ; 
+    res:status(201).render("[]");
 
 }
-}
+
+/*export const listPage = asnyc (req:Request, res: Response):  => {
+    res.status(200.render("vos listes"));
+}*/
+
+
+
+
+
 
