@@ -7,4 +7,7 @@ const bookRouter = Router();
 // GET /books?order=random&count=6
 bookRouter.get('/books', bookController.getBooks);
 
+// GET details book
+bookRouter.get('/books/:id', bookController.getBookById);
+
 export default bookRouter;
