@@ -7,3 +7,8 @@ export interface List {
   created_at: string;
   updated_at: string;
 }
+
+export interface ICreateList {
+  user_id: number;
+  name: string;
+}

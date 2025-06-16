@@ -4,6 +4,7 @@ import { Router } from 'express';
 import authRoutes from './auth.routes';
 import bookRoutes from './book.routes';
 import userRoutes from './user.routes';
+import listRoutes from './list.routes';
 
 const router = Router();
 
@@ -11,5 +12,6 @@ const router = Router();
 router.use(authRoutes);
 router.use(bookRoutes);
 router.use(userRoutes);
+router.use(listRoutes);
 
 export default router;

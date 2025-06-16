@@ -17,7 +17,6 @@ export const getBooks = async (req: Request, res: Response, next: NextFunction) 
     console.error('Error fetching books:', error);
     next(error);
   }
-  
 };
 
 export const getBookById = async (req: Request, res: Response, next: NextFunction) => {
