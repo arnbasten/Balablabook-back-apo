@@ -7,7 +7,6 @@ const listRouter = Router();
 listRouter.get('/me/list', isAuthenticated, listController.getUserList); 
 listRouter.post('/me/list', isAuthenticated, listController.createUserList); 
 
-// listRouter.get('/me/list', isAuthenticated, listController.listPage);
 
 export default listRouter;
 
