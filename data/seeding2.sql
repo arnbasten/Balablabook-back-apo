@@ -1,5 +1,7 @@
 BEGIN;
 
+SET client_encoding = 'UTF8';
+
 INSERT INTO genre (id, label) VALUES (1, 'Anthropologie');
 INSERT INTO genre (id, label) VALUES (2, 'Anthropologie culturelle');
 INSERT INTO genre (id, label) VALUES (3, 'Art sonore');
