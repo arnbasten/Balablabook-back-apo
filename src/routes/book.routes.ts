@@ -8,6 +8,6 @@ const bookRouter = Router();
 bookRouter.get('/books', bookController.getBooks);
 
 // GET details book
-bookRouter.get('/books/:id', bookController.getBookById);
+bookRouter.get('/books/:bookId', bookController.getBookById);
 
 export default bookRouter;

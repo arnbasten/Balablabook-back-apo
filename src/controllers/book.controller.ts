@@ -22,10 +22,12 @@ export const getBooks = async (req: Request, res: Response, next: NextFunction) 
 
 export const getBookById = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const bookId = parseInt(req.params.id, 10);
+    const bookId = parseInt(req.params.bookId, 10);
     const book = await findBookById(bookId);
+    console.log(bookId);
+    
     if (!book) {
-      return res.status(404).json({ message: 'Book not found' });
+      res.status(404).json({ message: 'Book not found' });
     }
     res.json(book);
   } catch (error) {

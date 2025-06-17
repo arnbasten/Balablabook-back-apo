@@ -26,10 +26,5 @@ Content-Type: application/json
 GET http://localhost:4000/api/me
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzQ5ODA1MTQ4LCJleHAiOjE3NDk4MDg3NDh9.OtLuFiD9k0f379FogXNXJCO4ysVpgoLpL9LwbzKLRF4
 
-### Get books
-GET http://localhost:4000/api/books/:id
-Content-Type: application/json
-
-{
-  "id": 3
-}
+### Get details books
+GET http://localhost:4000/api/books/2
