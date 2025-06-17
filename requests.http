@@ -29,7 +29,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtY
 ### Create User List
 POST http://localhost:4000/api/me/list
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMDc1MzAzLCJleHAiOjE3NTAwNzg5MDN9.XuDcl-P5CQJbyK4cZJscyGMw8ZVjuMbPRn9SnHo6S7M
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMTQ1MTgwLCJleHAiOjE3NTAxNDg3ODB9.5E_hfz_db5YY_2bpQQMIS6qnEgXZw7QqYwJHA9x3HcE
 
 {
   "name": "Mes favoris2"
@@ -38,4 +38,12 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtY
 
 ### Get User Lists
 GET http://localhost:4000/api/me/list
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMDg3MTQ1LCJleHAiOjE3NTAwOTA3NDV9.6vs_BFvbxQvbBoRXEkoLAD_Hs92sUINnBmwBqgVBxt0
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMTQ1MTgwLCJleHAiOjE3NTAxNDg3ODB9.5E_hfz_db5YY_2bpQQMIS6qnEgXZw7QqYwJHA9x3HcE
+### Add book to List
+POST http://localhost:4000/api/me/list/2/add-book
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMTQ1MTgwLCJleHAiOjE3NTAxNDg3ODB9.5E_hfz_db5YY_2bpQQMIS6qnEgXZw7QqYwJHA9x3HcE
+
+{
+  "bookId": 8 
+}

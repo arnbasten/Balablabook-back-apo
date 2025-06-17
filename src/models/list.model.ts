@@ -1,6 +1,6 @@
 import { ICreateList, List } from "../types/list";
 import { client } from "../config/db";
-import { addBookToList } from "../controllers/addBookToList";
+import { ListBook } from "../types/list_book";
 
 export const createList = async (listData: ICreateList):Promise<List> => {
     const { name, user_id } = listData;
@@ -15,16 +15,52 @@ export const createList = async (listData: ICreateList):Promise<List> => {
 
 export const fetchUserLists = async (userId: number) => {
     // Récupérer des listes dans la base de donnée liées à un utilisateur
-    const result = await client.query<List[]>(
+    const result = await client.query<List>(
         `SELECT * FROM list
         WHERE user_id = $1`,
         [userId]
     );
 
     const userLists = result.rows;
-
     // TODO : Faire une boucle, qui fait une requête SQL pour chaque liste en récupérant les livres de la liste.
     // Ajouter ces livres à chaque liste correspondantes.
+
+    for(let list of userLists) {
+        const result = await client.query(
+            `SELECT * FROM book as b
+            LEFT JOIN list_book as lb
+            ON lb.book_id = b.id
+            WHERE lb.list_id = $1`,
+            [list.id]
+        )
+
+        list.books = result.rows;
+    }
+
+
+    return userLists;
 }   
 
+export const isUserListExists = async (userId: number, listId: number) => {
+    const result = await client.query<List>(
+        `SELECT * FROM list
+        WHERE id = $1
+        AND user_id = $2
+        `,
+        [listId, userId]
+    );
 
+    const userList = result.rows[0];
+    return userList;
+}
+
+export const insertBookToList = async (bookId: number, listId: number) => {
+    const result =  await client.query<ListBook>(
+        `INSERT INTO "list_book" (list_id, book_id)
+        VALUES ($1, $2)
+        RETURNING *`,
+        [listId, bookId]
+    );
+
+    return result.rows[0];
+} 

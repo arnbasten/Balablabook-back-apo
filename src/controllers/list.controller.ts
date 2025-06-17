@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
-import { createList } from '../models/list.model';
-import { fetchUserLists } from '../models/list.model';
+import { createList, fetchUserLists, isUserListExists, insertBookToList} from '../models/list.model';
+import { findBookById } from '../models/book.model';
+import { isBookAlreadyInList } from '../models/listBook.model';
 
 
 export const createUserList = async (req: Request, res: Response, next: NextFunction) => {
@@ -36,12 +37,51 @@ export const getUserList = async (req: Request, res: Response, next: NextFunctio
         console.log("ERREUR");
     }
 }
-// récupération des listes d'un user
-// récupérer la liste user
-// récupérer les livres rattachés à ce user
 
+export const addBookToList = async (req: Request, res: Response) => {
+  const listId = parseInt(req.params.listId, 10);
+  const { bookId } = req.body;
 
+  if (!bookId || isNaN(listId)) {
+    res.status(400).json({ message: "Paramètres invalides" });
+    return
+  }
 
+  try {
+    // Vérifie si la liste existe
+    const listCheck = await isUserListExists(req.user.id, listId);
+   
+    if(!listCheck) {
+        res.status(404).json({ message: "Liste non trouvée" });
+        return
+    }
 
+    const bookCheck = await findBookById(bookId);
+
+    
+    if(!bookCheck) {
+        res.status(404).json({ message: "Livre non trouvé" }); 
+        return
+    }
+
+    // Vérifie doublon
+    const duplicate = await isBookAlreadyInList(bookId, listId);
+    if(duplicate) {
+        res.status(409).json({ message: "Ce livre est déjà dans la liste" });
+        return;
+    }
+    
+    // Ajoute le livre à la liste
+    const insertedBook = await insertBookToList(bookId, listId);
+
+    res.status(201).json(insertedBook);
+    return;
+
+  } catch (error) {
+    console.error('Erreur côté serveur :', error);
+    res.status(500).json({ message: "Erreur interne", error });
+    return;
+  }
+};
 
 

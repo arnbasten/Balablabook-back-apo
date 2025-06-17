@@ -6,6 +6,7 @@ export interface List {
   user_id: number;
   created_at: string;
   updated_at: string;
+  books?: Book[]
 }
 
 export interface ICreateList {
