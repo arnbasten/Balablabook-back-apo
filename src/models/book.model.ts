@@ -3,14 +3,21 @@ import { client } from '../config/db';
 import { Book } from '../types/book';
 
 
-export const getAllBooks = async (count: number = 0, random: boolean = false, searchTerm: string): Promise<Book[]> => {
+export const getAllBooks = async (offset: number, count: number = 0, random: boolean = false, searchTerm: string): Promise<Book[]> => {
   const params: unknown[] = [];
 
   let sql = 'SELECT * FROM "book"';
 
   if (searchTerm?.trim()) {
-    params.push(`%${searchTerm.trim()}%`);
-    sql += ` WHERE title ILIKE $${params.length}`;
+    const term = `%${searchTerm.trim()}%`;
+    params.push(term);
+    const param1 = `$${params.length}`;
+    // console.log(param1);
+    params.push(term);
+    const param2 = `$${params.length}`; 
+    // console.log(param2);
+     
+    sql += ` WHERE title ILIKE ${param1} OR description ILIKE ${param2}`;        
   }
 
   if (random) {
@@ -22,7 +29,13 @@ export const getAllBooks = async (count: number = 0, random: boolean = false, se
     sql += ` LIMIT $${params.length}`;
   }
 
+  if (offset && offset > 0) {
+     params.push(offset);
+    sql += ` OFFSET $${params.length}`;
+  }
+
   const { rows } = await client.query<Book>(sql, params);
+  
   return rows;
 }
 // export const createBook = async (data: Omit<Book, 'id' | 'created_at' | 'updated_at'>): Promise<Book> => {

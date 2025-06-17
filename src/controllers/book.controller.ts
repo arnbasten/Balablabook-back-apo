@@ -4,11 +4,15 @@ import { getAllBooks, findBookById } from '../models/book.model';
 
 export const getBooks = async (req: Request, res: Response, next: NextFunction) => {
   try {
-  // /books?count=&order=random&searchTerm=X
+  // /books?count=&order=random&searchTerm=X&limit=10&offset=10
     const order = req.query.order as string;
     const count = parseInt(req.query.count as string) || 10;
     const searchTerm = req.query.searchTerm as string || '';
-    const books = await getAllBooks(count, order === 'random', searchTerm);
+    const page = req.query.page || 1;
+    const offset = (page - 1) * count;
+    console.log(offset);
+    
+    const books = await getAllBooks(offset, count, order === 'random', searchTerm);
     console.log(books);
     res.status(200).json({
       books,
@@ -32,3 +36,7 @@ export const getBookById = async (req: Request, res: Response, next: NextFunctio
     next(error);
   }
 };
+
+export const getBookByTitle = async (req: Request, res: Response, next: NextFunction) => {
+
+} 
