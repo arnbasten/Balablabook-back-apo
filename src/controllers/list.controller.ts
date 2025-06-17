@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { createList, fetchUserLists, isUserListExists, insertBookToList} from '../models/list.model';
+import { createList, fetchUserLists, isUserListExists, insertBookToList, deleteBookFromList} from '../models/list.model';
 import { findBookById } from '../models/book.model';
 import { isBookAlreadyInList } from '../models/listBook.model';
 
@@ -82,6 +82,33 @@ export const addBookToList = async (req: Request, res: Response) => {
     res.status(500).json({ message: "Erreur interne", error });
     return;
   }
+}
+
+  //supprime un livre à la liste
+
+  export const dropBookFromList = async (req: Request, res: Response) => {
+    const listId = parseInt(req.params.listId, 10);
+    const { bookId } = req.body; //body;
+    
+    if (!bookId || isNaN(listId)) {
+    res.status(400).json({ message: "Paramètres invalides" });
+    return
+  }
+    try {
+      
+    const dropedBook = await deleteBookFromList(bookId, listId);
+
+    res.status(204).send();
+    return;
+
+  } catch (error) {
+    console.error('Erreur côté serveur :', error);
+    res.status(500).json({ message: "Erreur interne", error });
+    return;
+  } 
 };
+
+
+
 
 

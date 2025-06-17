@@ -60,7 +60,16 @@ export const insertBookToList = async (bookId: number, listId: number) => {
         VALUES ($1, $2)
         RETURNING *`,
         [listId, bookId]
-    );
+    )
 
     return result.rows[0];
+}; 
+
+export const deleteBookFromList = async (bookId: number, listId: number) => {
+    const result = await client.query<ListBook>(
+        `DELETE FROM "list_book" WHERE list_id = $1 AND book_id = $2`, [listId, bookId]   
+    )
+
+    return;
 } 
+

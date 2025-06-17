@@ -7,6 +7,9 @@ const listRouter = Router();
 listRouter.get('/me/list', isAuthenticated, listController.getUserList); 
 listRouter.post('/me/list', isAuthenticated, listController.createUserList); 
 listRouter.post('/me/list/:listId/add-book', isAuthenticated, listController.addBookToList);
+listRouter.delete('/me/list/:listId/delete-book', isAuthenticated, listController.dropBookFromList);
+
+
 
 export default listRouter;
 
