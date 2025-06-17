@@ -2,6 +2,8 @@ import { ICreateList, List } from "../types/list";
 import { client } from "../config/db";
 import { ListBook } from "../types/list_book";
 
+
+
 export const createList = async (listData: ICreateList):Promise<List> => {
     const { name, user_id } = listData;
     const result = await client.query<List>(
@@ -73,3 +75,17 @@ export const deleteBookFromList = async (bookId: number, listId: number) => {
     return;
 } 
 
+// Supprimer une liste existe.
+
+export const deleteListById = async (userId: number, listId: number): Promise<boolean> => {
+  const result = await client.query(
+    'SELECT id FROM list WHERE id = $1 AND user_id = $2',
+    [listId, userId]
+  );
+
+  if (result.rowCount === 0) return false;
+
+  await client.query('DELETE FROM list WHERE id = $1', [listId]);
+
+  return true;
+};
