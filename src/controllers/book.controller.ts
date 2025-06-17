@@ -8,15 +8,17 @@ export const getBooks = async (req: Request, res: Response, next: NextFunction) 
     const order = req.query.order as string;
     const count = parseInt(req.query.count as string) || 10;
     const searchTerm = req.query.searchTerm as string || '';
-    const page = req.query.page || 1;
+    // pagination
+    const page = parseInt(req.query.page as string) || 1;
     const offset = (page - 1) * count;
-    console.log(offset);
+    // console.log(offset);
     
     const books = await getAllBooks(offset, count, order === 'random', searchTerm);
     console.log(books);
     res.status(200).json({
       books,
     });
+    
   } catch (error) {
     console.error('Error fetching books:', error);
     next(error);
