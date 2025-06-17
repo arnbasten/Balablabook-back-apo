@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import { createList, fetchUserLists, isUserListExists, insertBookToList} from '../models/list.model';
 import { findBookById } from '../models/book.model';
 import { isBookAlreadyInList } from '../models/listBook.model';
+import { deleteListById } from '../models/list.model';
 
 
 export const createUserList = async (req: Request, res: Response, next: NextFunction) => {
@@ -82,6 +83,30 @@ export const addBookToList = async (req: Request, res: Response) => {
     res.status(500).json({ message: "Erreur interne", error });
     return;
   }
-};
+}
 
+// Supprimer une liste existe
+
+export const deleteList = async (req: Request, res: Response) => {
+  const listId = parseInt(req.params.listId, 10);
+
+// J'ai remplacer if (isNaN(listId)) par (!listId)
+
+  if (!listId) {
+    return res.status(400).json({ message: 'ID de liste invalide' });
+  }
+
+  try {
+    const deleted = await deleteListById(req.user.id, listId);
+
+    if (!deleted) {
+      return res.status(404).json({ message: 'Liste non trouvée ou non accessible' });
+    }
+
+    return res.status(200).json({ message: 'Liste supprimée avec succès' });
+  } catch (error) {
+    console.error('Erreur lors de la suppression de la liste :', error);
+    return res.status(500).json({ message: 'Erreur interne du serveur' });
+  }
+};
 
