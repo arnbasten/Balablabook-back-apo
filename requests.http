@@ -2,7 +2,7 @@
 GET http://localhost:4000/api/books
 
 ###Get books by title
-GET http://localhost:4000/api/books?searchTerm=a&count=10&page=1
+GET http://localhost:4000/api/books?searchTerm=a&count=3&page=2
 
 ### Register user
 POST http://localhost:4000/api/register

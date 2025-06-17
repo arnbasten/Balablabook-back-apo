@@ -9,4 +9,5 @@ export interface Book {
   picture: string | null;
   created_at: string;
   updated_at: string;
+  total_count?: string
 }

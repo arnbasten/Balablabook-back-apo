@@ -2,11 +2,16 @@
 import { client } from '../config/db';
 import { Book } from '../types/book';
 
+export const countAllBooks = async () => {
+  const result = await client.query(`SELECT count(*) FROM book`);
+
+  return result.rows[0].count;
+}
 
 export const getAllBooks = async (offset: number, count: number = 0, random: boolean = false, searchTerm: string): Promise<Book[]> => {
   const params: unknown[] = [];
 
-  let sql = 'SELECT * FROM "book"';
+  let sql = 'SELECT *, COUNT(*) OVER () as total_count FROM "book"';
 
   if (searchTerm?.trim()) {
     const term = `%${searchTerm.trim()}%`;

@@ -1,6 +1,6 @@
 // src/controllers/book.controller.ts
 import { Request, Response, NextFunction } from 'express';
-import { getAllBooks, findBookById } from '../models/book.model';
+import { getAllBooks, findBookById, countAllBooks} from '../models/book.model';
 
 export const getBooks = async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -16,7 +16,12 @@ export const getBooks = async (req: Request, res: Response, next: NextFunction) 
     const books = await getAllBooks(offset, count, order === 'random', searchTerm);
     console.log(books);
     res.status(200).json({
+      itemsPerPage: count,
+      page,
+      totalItems: Number(books[0].total_count),
+      maxPage: Math.ceil(Number(books[0].total_count) / count),
       books,
+
     });
     
   } catch (error) {
