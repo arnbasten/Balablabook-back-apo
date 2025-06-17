@@ -1,12 +1,12 @@
 import { Router } from 'express';
 import { isAuthenticated } from '../middlewares/isAuthenticated.middleware';
-import * as listController from '../controllers/list.controller.ts';
+import * as listController from '../controllers/list.controller';
 
 const listRouter = Router();
 
-listRouter.get('/me/list' listController.getList);
-
-//listRouter.post('/me/list' listController.getList); <= pr ne pas zapper
+listRouter.get('/me/list', isAuthenticated, listController.getUserList); 
+listRouter.post('/me/list', isAuthenticated, listController.createUserList); 
+listRouter.post('/me/list/:listId/add-book', isAuthenticated, listController.addBookToList);
 
 export default listRouter;
 

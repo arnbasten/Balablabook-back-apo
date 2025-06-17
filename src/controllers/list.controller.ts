@@ -1,31 +1,87 @@
-
-import jwt from 'jsonwebtoken';
-
-/*
-- Endpoint pour créer une liste 
-import de la validation du token jwt bearer
-const pour 
-
-vérifier que l'utilisateur est bien identifié par jwt via omport de const register
+import { Request, Response, NextFunction } from 'express';
+import { createList, fetchUserLists, isUserListExists, insertBookToList} from '../models/list.model';
+import { findBookById } from '../models/book.model';
+import { isBookAlreadyInList } from '../models/listBook.model';
 
 
-si oui, 
-creation d'un tabeau vide reprenant les colonnes de la bdd
-
-si non, 
-message d'information de se connecter
-
-
-
-*/
-export async function createList(req, res) {
+export const createUserList = async (req: Request, res: Response, next: NextFunction) => {
     try {
-    const  = await list.creation():
-    if user connected  return  res [];
-    res.status 401('user not connected'))
+        const {name} = req.body;
 
-    catch 
+        if (!name) {
+            res.status(400).json({error: "Missing body parameter: 'name'"});
+        }
+        
+        const newList = await createList({name, user_id: req.user.id});
 
+        res.status(201).json(newList);
+    } 
+
+    catch(e) {
+        console.log("ERREUR")
+    }
 }
+
+export const getUserList = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const userLists = await fetchUserLists(req.user.id)
+
+        if(userLists) {
+            res.status(200).json(userLists);
+            return;
+        }
+
+        res.status(404).json("No list found for user");
+
+    } catch(e)  {
+        console.log("ERREUR");
+    }
 }
+
+export const addBookToList = async (req: Request, res: Response) => {
+  const listId = parseInt(req.params.listId, 10);
+  const { bookId } = req.body;
+
+  if (!bookId || isNaN(listId)) {
+    res.status(400).json({ message: "Paramètres invalides" });
+    return
+  }
+
+  try {
+    // Vérifie si la liste existe
+    const listCheck = await isUserListExists(req.user.id, listId);
+   
+    if(!listCheck) {
+        res.status(404).json({ message: "Liste non trouvée" });
+        return
+    }
+
+    const bookCheck = await findBookById(bookId);
+
+    
+    if(!bookCheck) {
+        res.status(404).json({ message: "Livre non trouvé" }); 
+        return
+    }
+
+    // Vérifie doublon
+    const duplicate = await isBookAlreadyInList(bookId, listId);
+    if(duplicate) {
+        res.status(409).json({ message: "Ce livre est déjà dans la liste" });
+        return;
+    }
+    
+    // Ajoute le livre à la liste
+    const insertedBook = await insertBookToList(bookId, listId);
+
+    res.status(201).json(insertedBook);
+    return;
+
+  } catch (error) {
+    console.error('Erreur côté serveur :', error);
+    res.status(500).json({ message: "Erreur interne", error });
+    return;
+  }
+};
+
 
