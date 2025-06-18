@@ -4,15 +4,14 @@ import * as listController from '../controllers/list.controller';
 
 const listRouter = Router();
 
-listRouter.get('/me/list', isAuthenticated, listController.getUserList); 
+listRouter.get('/me/list', isAuthenticated, listController.getUserList);
+// TODO: get livres d'une liste 
+listRouter.get('/me/list/:listId', isAuthenticated, listController.getBooksList)
 listRouter.post('/me/list', isAuthenticated, listController.createUserList); 
 listRouter.post('/me/list/:listId/add-book', isAuthenticated, listController.addBookToList);
-<<<<<<< HEAD
 listRouter.delete('/me/list/:listId/delete-book', isAuthenticated, listController.dropBookFromList);
 
-=======
 listRouter.delete('/me/list/:listId/deleteList', isAuthenticated, listController.deleteList);
->>>>>>> 4a1225ca67ac445a3bf4a0ed389047a2af9675b2
 
 
 export default listRouter;
