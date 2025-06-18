@@ -11,7 +11,7 @@ Content-Type: application/json
 {
   "lastname": "chris",
   "firstname": "chris",
-  "email": "chris@gmail.com",
+  "email": "chris12345@gmail.com",
   "password": "chris",
   "pseudo": "User3chris"
 }
@@ -27,50 +27,50 @@ Content-Type: application/json
 
 ### Get user logged in data
 GET http://localhost:4000/api/me
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5ODE4LCJleHAiOjE3NTAyNDM0MTh9.sLAcz0czcrYNFClbkg835G7zfIvWl8bcx3tlzrROgZc
-
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE3LCJlbWFpbCI6ImNocmlzQGdtYWlsLmNvbSIsImlhdCI6MTc1MDI4ODM5MCwiZXhwIjoxNzUwMjkxOTkwfQ.73z8RLqocnX8qAVMcQhDSIwbY4C-f7CtGa8DleKml_8
 
 ### Create User List
 POST http://localhost:4000/api/me/list
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5ODE4LCJleHAiOjE3NTAyNDM0MTh9.sLAcz0czcrYNFClbkg835G7zfIvWl8bcx3tlzrROgZc
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE3LCJlbWFpbCI6ImNocmlzQGdtYWlsLmNvbSIsImlhdCI6MTc1MDI4ODM5MCwiZXhwIjoxNzUwMjkxOTkwfQ.73z8RLqocnX8qAVMcQhDSIwbY4C-f7CtGa8DleKml_8
+
 {
-  "name": "Mes favoris3"
+  "name": "Mes favoris5"
 }
 
 
 ### Get User Lists
 GET http://localhost:4000/api/me/list
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5MTc0LCJleHAiOjE3NTAyNDI3NzR9.a7TDLvgDO4CpltWDMUZk5_HGKGG4d8QzHWiyM1criFs
-
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE3LCJlbWFpbCI6ImNocmlzQGdtYWlsLmNvbSIsImlhdCI6MTc1MDI4ODM5MCwiZXhwIjoxNzUwMjkxOTkwfQ.73z8RLqocnX8qAVMcQhDSIwbY4C-f7CtGa8DleKml_8
 
 ### Add book to List
-POST http://localhost:4000/api/me/list/1/add-book
+POST http://localhost:4000/api/me/list/5/add-book
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5MTc0LCJleHAiOjE3NTAyNDI3NzR9.a7TDLvgDO4CpltWDMUZk5_HGKGG4d8QzHWiyM1criFs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE3LCJlbWFpbCI6ImNocmlzQGdtYWlsLmNvbSIsImlhdCI6MTc1MDI4ODM5MCwiZXhwIjoxNzUwMjkxOTkwfQ.73z8RLqocnX8qAVMcQhDSIwbY4C-f7CtGa8DleKml_8
 
 {
-  "bookId": 8 
+  "bookId": 12 
 }
 
 
 ### Delete book from list
-DELETE http://localhost:4000/api/me/list/3/delete-book
+DELETE http://localhost:4000/api/me/list/5/delete-book
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5MTc0LCJleHAiOjE3NTAyNDI3NzR9.a7TDLvgDO4CpltWDMUZk5_HGKGG4d8QzHWiyM1criFs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE3LCJlbWFpbCI6ImNocmlzQGdtYWlsLmNvbSIsImlhdCI6MTc1MDI4ODczMSwiZXhwIjoxNzUwMjkyMzMxfQ.4qxf3JPiNmiQ05ZJZrEPxt8zXmgkJITKDqqLgHyPh1c
 
 {
-  "bookId": 8 
+  "bookId": 12
 }
+
 ### Vérifie que la liste est bien supprimée
-DELETE  http://localhost:4000/api/me/list/1/deleteList
+DELETE  http://localhost:4000/api/me/list/6/deleteList
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5MTc0LCJleHAiOjE3NTAyNDI3NzR9.a7TDLvgDO4CpltWDMUZk5_HGKGG4d8QzHWiyM1criFs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE3LCJlbWFpbCI6ImNocmlzQGdtYWlsLmNvbSIsImlhdCI6MTc1MDI4ODczMSwiZXhwIjoxNzUwMjkyMzMxfQ.4qxf3JPiNmiQ05ZJZrEPxt8zXmgkJITKDqqLgHyPh1c
 
 ### Modifier mes informations
 PUT http://localhost:4000/api/me/update
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE3LCJlbWFpbCI6ImNocmlzQGdtYWlsLmNvbSIsImlhdCI6MTc1MDI1Mzk1NiwiZXhwIjoxNzUwMjU3NTU2fQ.Dp4hnMktq_cLty0nfEOxvCdKFuRlDjWpQQW1r1WOX1E
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE3LCJlbWFpbCI6ImNocmlzQGdtYWlsLmNvbSIsImlhdCI6MTc1MDI4ODczMSwiZXhwIjoxNzUwMjkyMzMxfQ.4qxf3JPiNmiQ05ZJZrEPxt8zXmgkJITKDqqLgHyPh1c
 
 { 
   "email": "chris@gmail.com",

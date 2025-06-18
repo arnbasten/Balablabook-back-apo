@@ -1,4 +1,4 @@
-
+import { Book } from "./book.d.ts";
 // src/types/list.d.ts
 export interface List {
   id: number;

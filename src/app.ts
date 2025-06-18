@@ -8,7 +8,11 @@ import cors from 'cors';
 const app = express()
 
 app.use(express.json());
-app.use(cors(process.env.CORS_ORIGIN)); // todo: restrict to specific origins in production
+app.use(
+  cors({
+    origin: process.env.CORS_ORIGIN || "*",
+  })
+); // todo: restrict to specific origins in production
 
 app.use(express.urlencoded({ extended: true }));
 
