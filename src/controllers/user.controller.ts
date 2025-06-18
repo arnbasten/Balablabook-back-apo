@@ -22,13 +22,16 @@ export const updateUser = async (req: Request, res: Response): Promise<void> => 
   try {
     const updatedUser = await updateUserById(userId, { pseudo, email,password });
 
-    /*return res.status(200).json({
+     res.status(200).json({
       message: 'Informations mises à jour avec succès',
       user: updatedUser
-    });*/
+    });
+    
   } catch (error) {
     console.error('Erreur lors de la mise à jour de l’utilisateur :', error);
-    //return res.status(500).json({ message: 'Erreur serveur' });
+    res.status(500).json({ message: 'Erreur serveur' });
+     
+    
   }
 };
 
