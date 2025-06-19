@@ -9,11 +9,11 @@ POST http://localhost:4000/api/register
 Content-Type: application/json
 
 {
-  "lastname": "user2",
-  "firstname": "test2",
-  "email": "user2@gmail.com",
-  "password": "password",
-  "pseudo": "User2"
+  "lastname": "chris",
+  "firstname": "chris",
+  "email": "chris@gmail.com",
+  "password": "chris",
+  "pseudo": "User3chris"
 }
 
 ### Login user
@@ -21,33 +21,33 @@ POST http://localhost:4000/api/login
 Content-Type: application/json
 
 {
-  "email": "user2@gmail.com",
-  "password": "password"
+  "email": "chris@gmail.com",
+  "password": "blablabook"
 }
 
 ### Get user logged in data
 GET http://localhost:4000/api/me
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzQ5ODA1MTQ4LCJleHAiOjE3NDk4MDg3NDh9.OtLuFiD9k0f379FogXNXJCO4ysVpgoLpL9LwbzKLRF4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5ODE4LCJleHAiOjE3NTAyNDM0MTh9.sLAcz0czcrYNFClbkg835G7zfIvWl8bcx3tlzrROgZc
+
 
 ### Create User List
 POST http://localhost:4000/api/me/list
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5NzQ4LCJleHAiOjE3NTAyNDMzNDh9.DDY-K_FKzMCm6Eqic7gb8ZkWCQLKnioY7o1FoNxTCK0
-
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5ODE4LCJleHAiOjE3NTAyNDM0MTh9.sLAcz0czcrYNFClbkg835G7zfIvWl8bcx3tlzrROgZc
 {
-  "name": "Mes favoris4"
+  "name": "Mes favoris3"
 }
 
 
 ### Get User Lists
 GET http://localhost:4000/api/me/list
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMTcyNDg4LCJleHAiOjE3NTAxNzYwODh9.SC8jrtWwIGp3rm9afpLyoD83oZmvtldgxEgNASsFbfA
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5MTc0LCJleHAiOjE3NTAyNDI3NzR9.a7TDLvgDO4CpltWDMUZk5_HGKGG4d8QzHWiyM1criFs
 
 
 ### Add book to List
-POST http://localhost:4000/api/me/list/3/add-book
+POST http://localhost:4000/api/me/list/1/add-book
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMTc0NjcyLCJleHAiOjE3NTAxNzgyNzJ9.PhpJGXG_HfeG8c3nDLerrcArtZtf3gyV5pW42NxnF1A
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5MTc0LCJleHAiOjE3NTAyNDI3NzR9.a7TDLvgDO4CpltWDMUZk5_HGKGG4d8QzHWiyM1criFs
 
 {
   "bookId": 8 
@@ -57,13 +57,23 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtY
 ### Delete book from list
 DELETE http://localhost:4000/api/me/list/3/delete-book
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMTc2NDI1LCJleHAiOjE3NTAxODAwMjV9.FhmlLkW1sYmdAKtbDNv32o-YtIPoMWQIqFqXZWo2IUs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5MTc0LCJleHAiOjE3NTAyNDI3NzR9.a7TDLvgDO4CpltWDMUZk5_HGKGG4d8QzHWiyM1criFs
 
 {
-  "bookId": 12 
+  "bookId": 8 
 }
 ### Vérifie que la liste est bien supprimée
-DELETE  http://localhost:4000/api/me/list/2/deleteList
+DELETE  http://localhost:4000/api/me/list/1/deleteList
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMTcyNDg4LCJleHAiOjE3NTAxNzYwODh9.SC8jrtWwIGp3rm9afpLyoD83oZmvtldgxEgNASsFbfA
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5MTc0LCJleHAiOjE3NTAyNDI3NzR9.a7TDLvgDO4CpltWDMUZk5_HGKGG4d8QzHWiyM1criFs
 
+### Modifier mes informations
+PUT http://localhost:4000/api/me/update
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE3LCJlbWFpbCI6ImNocmlzQGdtYWlsLmNvbSIsImlhdCI6MTc1MDI1MzMzMiwiZXhwIjoxNzUwMjU2OTMyfQ.5U0g2H4oqlZYwN729LxW357b7rbJqlICJWh_aoUHkcw
+
+{ 
+  "email": "chris@gmail.com",
+  "password": "blablabook",
+  "pseudo": "chris"
+}

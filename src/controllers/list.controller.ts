@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { createList, fetchUserLists, isUserListExists, insertBookToList, deleteBookFromList} from '../models/list.model';
+import { createList, fetchUserLists, isUserListExists, insertBookToList, deleteBookFromList, fetchBooksUserList} from '../models/list.model';
 import { findBookById } from '../models/book.model';
 import { isBookAlreadyInList } from '../models/listBook.model';
 import { deleteListById } from '../models/list.model';
@@ -38,6 +38,27 @@ export const getUserList = async (req: Request, res: Response, next: NextFunctio
         console.log("ERREUR");
     }
 }
+
+export const getBooksList = async (req: Request, res: Response, next: NextFunction) => {
+  const listId = parseInt(req.params.listId, 10);
+  try {
+        const userList = await fetchBooksUserList(req.user.id, listId);
+
+        if(userList) {
+            res.status(200).json(userList);
+            return;
+        }
+
+        res.status(404).json("No list found for user");
+
+  } catch (error) {
+      console.error('Erreur côté serveur :', error);
+    res.status(500).json({ message: "Erreur interne", error });
+    return;
+  }
+
+}
+
 
 export const addBookToList = async (req: Request, res: Response) => {
   const listId = parseInt(req.params.listId, 10);

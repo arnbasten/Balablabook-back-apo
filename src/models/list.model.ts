@@ -24,7 +24,8 @@ export const fetchUserLists = async (userId: number) => {
     );
 
     const userLists = result.rows;
-    // TODO : Faire une boucle, qui fait une requête SQL pour chaque liste en récupérant les livres de la liste.
+ 
+   // TODO : Faire une boucle, qui fait une requête SQL pour chaque liste en récupérant les livres de la liste.
     // Ajouter ces livres à chaque liste correspondantes.
 
     for(let list of userLists) {
@@ -36,12 +37,33 @@ export const fetchUserLists = async (userId: number) => {
             [list.id]
         )
 
-        list.books = result.rows;
-    }
-
-
+       list.books = result.rows;
+    } 
+    
     return userLists;
-}   
+}
+
+export const fetchBooksUserList = async (userId: number, listId: number) => {
+
+    const result = await client.query<List>(
+        `SELECT * FROM list 
+        WHERE id = $1 AND user_id = $2`, 
+        [listId, userId]);
+
+        const list = result.rows[0];
+
+        const booksResult = await client.query(
+            `SELECT * FROM book as b
+            LEFT JOIN list_book as lb
+            ON lb.book_id = b.id
+            WHERE lb.list_id = $1`,
+            [list.id]
+        )
+
+        list.books = booksResult.rows;
+        
+        return list;
+}
 
 export const isUserListExists = async (userId: number, listId: number) => {
     const result = await client.query<List>(
