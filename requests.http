@@ -71,6 +71,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtY
 PUT http://localhost:4000/api/me/update
 Content-Type: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE3LCJlbWFpbCI6ImNocmlzQGdtYWlsLmNvbSIsImlhdCI6MTc1MDI1MzMzMiwiZXhwIjoxNzUwMjU2OTMyfQ.5U0g2H4oqlZYwN729LxW357b7rbJqlICJWh_aoUHkcw
+
 { 
   "email": "chris@gmail.com",
   "password": "blablabook",
