@@ -1,12 +1,17 @@
 import { Request, Response } from 'express';
 import { createUser, getUserByEmail } from '../models/user.model';
 import argon2 from 'argon2';
-import jwt from 'jsonwebtoken';
+import jwt, {JwtPayload} from 'jsonwebtoken';
 import dotenv from 'dotenv';
 dotenv.config();
 // import { User } from '../types/user';
 
-const JWT_SECRET = process.env.JWT_SECRET;
+export interface AuthPayload extends JwtPayload {
+  userId: number;
+  email: string;
+}
+
+const JWT_SECRET = process.env.JWT_SECRET!;
 
 export const register = async (req: Request, res: Response) => {
   const { email, password, firstname, lastname, pseudo } = req.body;
@@ -46,6 +51,8 @@ export const register = async (req: Request, res: Response) => {
 
 export const login = async (req: Request, res: Response) => {
   const { email, password } = req.body;
+console.log("email", email);
+console.log("password", password);
 
   if (!email || !password) {
     res.status(400).json({ message: 'Email and password required.' });
@@ -53,13 +60,20 @@ export const login = async (req: Request, res: Response) => {
 
   try {
     const user = await getUserByEmail(email);
-
+console.log("user", user);
     if (!user || !(await argon2.verify(user.password, password))) {
+        
       res.status(401).json({ message: 'Invalid credentials.' });
+      return
+    }
+
+    if(!user) {
+      res.status(401).json({ message: 'Invalid credentials.' });
+      return 
     }
 
     const token = jwt.sign(
-      { userId: user.id, email: user.email },
+      { userId: user.id, email: user.email } as AuthPayload,
       JWT_SECRET,
       { expiresIn: '1h' }
     );
