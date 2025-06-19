@@ -1,0 +1,47 @@
+services:
+  database:
+    image: postgres:16
+    container_name: blablabook-db
+    environment:
+      - POSTGRES_USER=blablabookadmin
+      - POSTGRES_PASSWORD=blablabookpw
+      - POSTGRES_DB=blablabook
+
+    volumes:
+      - ./data/create.sql:/docker-initdb.d/create.sql
+      - ./db:/var/lib/postgresql/
+
+    networks:
+      - blablabook-api
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U blablabookadmin -d blablabook"]
+      start_period: 15s
+      interval: 1m30s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      - PORT=4000
+      - JWT_SECRET=lloi
+      - PG_URL=postgres://blablabookadmin:blablabookpw@localhost:5432/blablabook
+    depends_on:
+      database:
+        condition: service_healthy
+
+    ports:
+      - "4000:4000"
+    working_dir: /usr/src/app
+    volumes:
+      - ./:/usr/src/app
+    #container_name: blablabook-client
+    networks:
+      - blablabook-api
+    entrypoint: ["npm", "run", "dev"]
+
+networks:
+  blablabook-api:
+    driver: bridge

@@ -1,0 +1,22 @@
+# Étape 1 : Construction de l'application
+FROM node:20 AS build
+
+# Dossier de travail
+WORKDIR /usr/src/app
+
+# Copier les fichiers de dépendances
+COPY ./package.json ./package-lock.json ./
+
+# Installer les dépendances
+RUN npm install
+
+# Copier le reste du code source
+COPY . /usr/src/app
+
+#On expose le port 4000 
+EXPOSE 4000
+
+
+
+# Définir la commande de démarrage
+CMD [ "npm", "run", "dev", "start" ]

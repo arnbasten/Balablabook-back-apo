@@ -9,11 +9,11 @@ POST http://localhost:4000/api/register
 Content-Type: application/json
 
 {
-  "lastname": "chris",
-  "firstname": "chris",
-  "email": "chris@gmail.com",
-  "password": "chris",
-  "pseudo": "User3chris"
+  "lastname": "arn",
+  "firstname": "arn",
+  "email": "arn@gmail.com",
+  "password": "arn",
+  "pseudo": "User4"
 }
 
 ### Login user
@@ -21,43 +21,44 @@ POST http://localhost:4000/api/login
 Content-Type: application/json
 
 {
-  "email": "chris@gmail.com",
-  "password": "blablabook"
+  "email": "arn@gmail.com",
+  "password": "arn"
 }
 
 ### Get user logged in data
 GET http://localhost:4000/api/me
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5ODE4LCJleHAiOjE3NTAyNDM0MTh9.sLAcz0czcrYNFClbkg835G7zfIvWl8bcx3tlzrROgZc
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjYsImVtYWlsIjoiYXJuQGdtYWlsLmNvbSIsImlhdCI6MTc1MDM0MjY3MCwiZXhwIjoxNzUwMzQ2MjcwfQ.Jwp04jirXrZAHpITecuJ0iewr3t_9WGCGZmi-5QBYiI
 
 
 ### Create User List
 POST http://localhost:4000/api/me/list
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5ODE4LCJleHAiOjE3NTAyNDM0MTh9.sLAcz0czcrYNFClbkg835G7zfIvWl8bcx3tlzrROgZc
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjYsImVtYWlsIjoiYXJuQGdtYWlsLmNvbSIsImlhdCI6MTc1MDM0MzAwOSwiZXhwIjoxNzUwMzQ2NjA5fQ.CiDXK71w0k_5abyLR7GwC0MMncrHwYvVboxDNl9dcRQ
+
 {
-  "name": "Mes favoris3"
+  "name": "Mes favoris5"
 }
 
 
 ### Get User Lists
 GET http://localhost:4000/api/me/list
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5MTc0LCJleHAiOjE3NTAyNDI3NzR9.a7TDLvgDO4CpltWDMUZk5_HGKGG4d8QzHWiyM1criFs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjYsImVtYWlsIjoiYXJuQGdtYWlsLmNvbSIsImlhdCI6MTc1MDM0MjY3MCwiZXhwIjoxNzUwMzQ2MjcwfQ.Jwp04jirXrZAHpITecuJ0iewr3t_9WGCGZmi-5QBYiI
 
 
 ### Add book to List
 POST http://localhost:4000/api/me/list/1/add-book
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5MTc0LCJleHAiOjE3NTAyNDI3NzR9.a7TDLvgDO4CpltWDMUZk5_HGKGG4d8QzHWiyM1criFs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjYsImVtYWlsIjoiYXJuQGdtYWlsLmNvbSIsImlhdCI6MTc1MDM0MjY3MCwiZXhwIjoxNzUwMzQ2MjcwfQ.Jwp04jirXrZAHpITecuJ0iewr3t_9WGCGZmi-5QBYiI
 
 {
-  "bookId": 8 
+  "bookId": 6 
 }
 
 
 ### Delete book from list
 DELETE http://localhost:4000/api/me/list/3/delete-book
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5MTc0LCJleHAiOjE3NTAyNDI3NzR9.a7TDLvgDO4CpltWDMUZk5_HGKGG4d8QzHWiyM1criFs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjYsImVtYWlsIjoiYXJuQGdtYWlsLmNvbSIsImlhdCI6MTc1MDM0MjY3MCwiZXhwIjoxNzUwMzQ2MjcwfQ.Jwp04jirXrZAHpITecuJ0iewr3t_9WGCGZmi-5QBYiI
 
 {
   "bookId": 8 
@@ -65,15 +66,18 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtY
 ### Vérifie que la liste est bien supprimée
 DELETE  http://localhost:4000/api/me/list/1/deleteList
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5MTc0LCJleHAiOjE3NTAyNDI3NzR9.a7TDLvgDO4CpltWDMUZk5_HGKGG4d8QzHWiyM1criFs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjYsImVtYWlsIjoiYXJuQGdtYWlsLmNvbSIsImlhdCI6MTc1MDM0MjY3MCwiZXhwIjoxNzUwMzQ2MjcwfQ.Jwp04jirXrZAHpITecuJ0iewr3t_9WGCGZmi-5QBYiI
 
 ### Modifier mes informations
 PUT http://localhost:4000/api/me/update
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE3LCJlbWFpbCI6ImNocmlzQGdtYWlsLmNvbSIsImlhdCI6MTc1MDI1MzMzMiwiZXhwIjoxNzUwMjU2OTMyfQ.5U0g2H4oqlZYwN729LxW357b7rbJqlICJWh_aoUHkcw
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjYsImVtYWlsIjoiYXJuQGdtYWlsLmNvbSIsImlhdCI6MTc1MDM0MjY3MCwiZXhwIjoxNzUwMzQ2MjcwfQ.Jwp04jirXrZAHpITecuJ0iewr3t_9WGCGZmi-5QBYiI
 
 { 
   "email": "chris@gmail.com",
   "password": "blablabook",
   "pseudo": "chris"
 }
+
+
+
