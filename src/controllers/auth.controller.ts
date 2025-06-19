@@ -51,6 +51,8 @@ export const register = async (req: Request, res: Response) => {
 
 export const login = async (req: Request, res: Response) => {
   const { email, password } = req.body;
+console.log("email", email);
+console.log("password", password);
 
   if (!email || !password) {
     res.status(400).json({ message: 'Email and password required.' });
@@ -58,13 +60,16 @@ export const login = async (req: Request, res: Response) => {
 
   try {
     const user = await getUserByEmail(email);
-
+console.log("user", user);
     if (!user || !(await argon2.verify(user.password, password))) {
-      return res.status(401).json({ message: 'Invalid credentials.' });
+        
+      res.status(401).json({ message: 'Invalid credentials.' });
+      return
     }
 
     if(!user) {
-      return res.status(401).json({ message: 'Invalid credentials.' });
+      res.status(401).json({ message: 'Invalid credentials.' });
+      return 
     }
 
     const token = jwt.sign(
