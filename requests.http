@@ -32,21 +32,18 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtY
 ### Create User List
 POST http://localhost:4000/api/me/list
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMTcyNDg4LCJleHAiOjE3NTAxNzYwODh9.SC8jrtWwIGp3rm9afpLyoD83oZmvtldgxEgNASsFbfA
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5NzQ4LCJleHAiOjE3NTAyNDMzNDh9.DDY-K_FKzMCm6Eqic7gb8ZkWCQLKnioY7o1FoNxTCK0
 
 {
-  "name": "Mes favoris2"
+  "name": "Mes favoris4"
 }
 
 
 ### Get User Lists
 GET http://localhost:4000/api/me/list
-<<<<<<< HEAD
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMTYyNDk1LCJleHAiOjE3NTAxNjYwOTV9.L0ZHJieywO3x2zpCJUU0VgdIWLspWgkuPY5GjCF7L3Q
-
-=======
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMTcyNDg4LCJleHAiOjE3NTAxNzYwODh9.SC8jrtWwIGp3rm9afpLyoD83oZmvtldgxEgNASsFbfA
->>>>>>> 4a1225ca67ac445a3bf4a0ed389047a2af9675b2
+
+
 ### Add book to List
 POST http://localhost:4000/api/me/list/3/add-book
 Content-Type: application/json
@@ -56,7 +53,6 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtY
   "bookId": 8 
 }
 
-<<<<<<< HEAD
 
 ### Delete book from list
 DELETE http://localhost:4000/api/me/list/3/delete-book
@@ -66,10 +62,8 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtY
 {
   "bookId": 12 
 }
-=======
 ### Vérifie que la liste est bien supprimée
 DELETE  http://localhost:4000/api/me/list/2/deleteList
 Content-Type: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMTcyNDg4LCJleHAiOjE3NTAxNzYwODh9.SC8jrtWwIGp3rm9afpLyoD83oZmvtldgxEgNASsFbfA
 
->>>>>>> 4a1225ca67ac445a3bf4a0ed389047a2af9675b2
