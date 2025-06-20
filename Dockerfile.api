@@ -1,22 +1,15 @@
-# Étape 1 : Construction de l'application
-FROM node:20 AS build
+FROM node:20
 
-# Dossier de travail
 WORKDIR /usr/src/app
 
-# Copier les fichiers de dépendances
 COPY ./package.json ./package-lock.json ./
 
-# Installer les dépendances
 RUN npm install
 
-# Copier le reste du code source
-COPY . /usr/src/app
+COPY . .
 
-#On expose le port 4000 
 EXPOSE 4000
-
-
-
-# Définir la commande de démarrage
-CMD [ "npm", "run", "dev", "start" ]
+# ici tu lances deux scripts en même temps
+# `start` et `dev`
+# de toute façon, on n'en a pas besoin puisque on lance le script depuis le `docker-compose.yml`
+# CMD [ "npm", "run", "dev", "start" ]

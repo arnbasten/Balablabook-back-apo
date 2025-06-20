@@ -6,17 +6,20 @@ services:
       - POSTGRES_USER=blablabookadmin
       - POSTGRES_PASSWORD=blablabookpw
       - POSTGRES_DB=blablabook
-
     volumes:
-      - ./data/create.sql:/docker-initdb.d/create.sql
-      - ./db:/var/lib/postgresql/
-
+      # Le script sql n'était pas exacuté car le volume était monté au mauvais endroit.
+      # docker-initdb.d/create.sql
+      # au lieu de : docker-entrypoint-initdb.d/create.sql
+      - ./data/create.sql:/docker-entrypoint-initdb.d/create.sql
     networks:
       - blablabook-api
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U blablabookadmin -d blablabook"]
       start_period: 15s
-      interval: 1m30s
+      # `1m30s` n'est pas une durée valide pour `interval`
+      # soit tout en secondes, soit tout en minutes
+      # soit entre guillemets ex: "1m30s"
+      interval: 30s
       timeout: 5s
       retries: 5
 
@@ -27,17 +30,18 @@ services:
     environment:
       - PORT=4000
       - JWT_SECRET=lloi
-      - PG_URL=postgres://blablabookadmin:blablabookpw@localhost:5432/blablabook
+      # Ici `localhost` ne fonctionnera pas car le conteneur
+      # n'est pas sur le même réseau que l'API.
+      # Il faut utiliser le nom du service `database` défini dans docker-compose.yml
+      - PG_URL=postgres://blablabookadmin:blablabookpw@database:5432/blablabook
     depends_on:
       database:
         condition: service_healthy
-
     ports:
       - "4000:4000"
     working_dir: /usr/src/app
     volumes:
       - ./:/usr/src/app
-    #container_name: blablabook-client
     networks:
       - blablabook-api
     entrypoint: ["npm", "run", "dev"]
