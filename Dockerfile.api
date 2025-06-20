@@ -1,0 +1,15 @@
+FROM node:20
+
+WORKDIR /usr/src/app
+
+COPY ./package.json ./package-lock.json ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 4000
+# ici tu lances deux scripts en même temps
+# `start` et `dev`
+# de toute façon, on n'en a pas besoin puisque on lance le script depuis le `docker-compose.yml`
+# CMD [ "npm", "run", "dev", "start" ]
