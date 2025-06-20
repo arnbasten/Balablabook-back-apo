@@ -18,8 +18,8 @@ export const getBooks = async (req: Request, res: Response, next: NextFunction) 
     res.status(200).json({
       itemsPerPage: count,
       page,
-      totalItems: Number(books[0].total_count),
-      maxPage: Math.ceil(Number(books[0].total_count) / count),
+      totalItems: Number(books[0]?.total_count),
+      maxPage: Math.ceil(Number(books[0]?.total_count) / count),
       books,
 
     });
