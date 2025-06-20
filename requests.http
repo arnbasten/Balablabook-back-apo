@@ -1,6 +1,9 @@
 ### Get books
 GET http://localhost:4000/api/books
 
+###Get book details
+GET http://localhost:4000/api/books/1
+
 ###Get books by title
 GET http://localhost:4000/api/books?searchTerm=a&count=3&page=2
 
@@ -21,19 +24,20 @@ POST http://localhost:4000/api/login
 Content-Type: application/json
 
 {
-  "email": "chris@gmail.com",
-  "password": "blablabook"
+  "email": "user2@gmail.com",
+  "password": "password"
 }
 
 ### Get user logged in data
 GET http://localhost:4000/api/me
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5ODE4LCJleHAiOjE3NTAyNDM0MTh9.sLAcz0czcrYNFClbkg835G7zfIvWl8bcx3tlzrROgZc
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwNDA1OTYxLCJleHAiOjE3NTA0MDk1NjF9.7hTszjUlUzC44ZYJIMV_u2pZm-md9CZIxoUaCeksh1c
 
 
 ### Create User List
 POST http://localhost:4000/api/me/list
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5ODE4LCJleHAiOjE3NTAyNDM0MTh9.sLAcz0czcrYNFClbkg835G7zfIvWl8bcx3tlzrROgZc
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMzMxNjQ2LCJleHAiOjE3NTAzMzUyNDZ9.MPHjyC-y5JhpeYumt2GJT_cVD2SAHi2KxTIQ5QYf6tk
+
 {
   "name": "Mes favoris3"
 }

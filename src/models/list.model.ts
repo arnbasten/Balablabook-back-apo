@@ -53,9 +53,9 @@ export const fetchBooksUserList = async (userId: number, listId: number) => {
         const list = result.rows[0];
 
         const booksResult = await client.query(
-            `SELECT * FROM book as b
-            LEFT JOIN list_book as lb
-            ON lb.book_id = b.id
+            `SELECT b.* 
+            FROM book AS b
+            INNER JOIN list_book AS lb ON lb.book_id = b.id
             WHERE lb.list_id = $1`,
             [list.id]
         )
