@@ -54,7 +54,7 @@ export const getAllBooks = async (offset: number, count: number = 0, random: boo
 //   return result[0];
 // };
 export const findBookById = async (id: number): Promise<Book | null> => {
-    const result = await client.query<Book>('SELECT * FROM "book" WHERE id = $1', [id]);
+    const result = await client.query<Book>('SELECT title, description, published_year, edition, picture FROM "book" WHERE id = $1', [id]);
     return result.rows[0] || null;
 };
 // export const getRandomBooks = async (count: number): Promise<Book[]> => {

@@ -1,7 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
-import { createList, fetchUserLists, isUserListExists, insertBookToList} from '../models/list.model';
+import { createList, fetchUserLists, isUserListExists, insertBookToList, deleteBookFromList, fetchBooksUserList} from '../models/list.model';
 import { findBookById } from '../models/book.model';
 import { isBookAlreadyInList } from '../models/listBook.model';
+import { deleteListById } from '../models/list.model';
 
 
 export const createUserList = async (req: Request, res: Response, next: NextFunction) => {
@@ -37,6 +38,27 @@ export const getUserList = async (req: Request, res: Response, next: NextFunctio
         console.log("ERREUR");
     }
 }
+
+export const getBooksList = async (req: Request, res: Response, next: NextFunction) => {
+  const listId = parseInt(req.params.listId, 10);
+  try {
+        const userList = await fetchBooksUserList(req.user.id, listId);
+
+        if(userList) {
+            res.status(200).json(userList);
+            return;
+        }
+
+        res.status(404).json("No list found for user");
+
+  } catch (error) {
+      console.error('Erreur côté serveur :', error);
+    res.status(500).json({ message: "Erreur interne", error });
+    return;
+  }
+
+}
+
 
 export const addBookToList = async (req: Request, res: Response) => {
   const listId = parseInt(req.params.listId, 10);
@@ -82,6 +104,59 @@ export const addBookToList = async (req: Request, res: Response) => {
     res.status(500).json({ message: "Erreur interne", error });
     return;
   }
+}
+
+  //supprime un livre à la liste
+
+  export const dropBookFromList = async (req: Request, res: Response) => {
+    const listId = parseInt(req.params.listId, 10);
+    const { bookId } = req.body; //body;
+    
+    if (!bookId || isNaN(listId)) {
+    res.status(400).json({ message: "Paramètres invalides" });
+    return
+  }
+    try {
+      
+    const dropedBook = await deleteBookFromList(bookId, listId);
+
+    res.status(204).send();
+    return;
+
+  } catch (error) {
+    console.error('Erreur côté serveur :', error);
+    res.status(500).json({ message: "Erreur interne", error });
+    return;
+  } 
 };
+// Supprimer une liste existe
+
+export const deleteList = async (req: Request, res: Response) => {
+  const listId = parseInt(req.params.listId, 10);
+
+// J'ai remplacer if (isNaN(listId)) par (!listId)
+
+  if (!listId) {
+    res.status(400).json({ message: 'ID de liste invalide' });
+    return;
+  }
+
+  try {
+    const deleted = await deleteListById(req.user.id, listId);
+
+    if (!deleted) {
+      res.status(404).json({ message: 'Liste non trouvée ou non accessible' });
+      return;
+    }
+
+    res.status(200).json({ message: 'Liste supprimée avec succès' });
+  } catch (error) {
+    console.error('Erreur lors de la suppression de la liste :', error);
+    res.status(500).json({ message: 'Erreur interne du serveur' });
+    return;
+  }
+};
+
+
 
 
