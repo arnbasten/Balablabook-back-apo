@@ -42,10 +42,18 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtY
   "name": "Mes favoris3"
 }
 
+### Edit User List
+PUT http://localhost:4000/api/me/list/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwOTI4NjcxLCJleHAiOjE3NTA5MzIyNzF9.xYQWuhy7fXJSKAJqO01LF77wM4Qt9fyMtMosigvcIKg
+
+{
+  "name": "My favorite list"
+}
 
 ### Get User Lists
 GET http://localhost:4000/api/me/list
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMjM5MTc0LCJleHAiOjE3NTAyNDI3NzR9.a7TDLvgDO4CpltWDMUZk5_HGKGG4d8QzHWiyM1criFs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwOTI4NjcxLCJleHAiOjE3NTA5MzIyNzF9.xYQWuhy7fXJSKAJqO01LF77wM4Qt9fyMtMosigvcIKg
 
 
 ### Add book to List

@@ -98,7 +98,6 @@ export const deleteBookFromList = async (bookId: number, listId: number) => {
 } 
 
 // Supprimer une liste existe.
-
 export const deleteListById = async (userId: number, listId: number): Promise<boolean> => {
   const result = await client.query(
     'SELECT id FROM list WHERE id = $1 AND user_id = $2',
@@ -111,3 +110,15 @@ export const deleteListById = async (userId: number, listId: number): Promise<bo
 
   return true;
 };
+
+export const updateList = async (listData: string, listId: number) => {
+    console.log(listData);
+    
+ const result = await client.query(
+    `UPDATE list
+    SET name = $1
+    WHERE id = $2`, [listData, listId]
+ );
+ 
+ return result.rows[0];
+}

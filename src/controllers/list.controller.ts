@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { createList, fetchUserLists, isUserListExists, insertBookToList, deleteBookFromList, fetchBooksUserList} from '../models/list.model';
+import { createList, fetchUserLists, isUserListExists, insertBookToList, deleteBookFromList, fetchBooksUserList, updateList} from '../models/list.model';
 import { findBookById } from '../models/book.model';
 import { isBookAlreadyInList } from '../models/listBook.model';
 import { deleteListById } from '../models/list.model';
@@ -107,7 +107,6 @@ export const addBookToList = async (req: Request, res: Response) => {
 }
 
   //supprime un livre à la liste
-
   export const dropBookFromList = async (req: Request, res: Response) => {
     const listId = parseInt(req.params.listId, 10);
     const { bookId } = req.body; //body;
@@ -129,8 +128,23 @@ export const addBookToList = async (req: Request, res: Response) => {
     return;
   } 
 };
-// Supprimer une liste existe
 
+// Modifier le nom d'une liste
+export const editList = async (req: Request, res: Response) => {
+    const listId = parseInt(req.params.listId, 10);    
+    const { name } = req.body;
+    
+// TODO: CONTINUER ICI 
+    try {
+      const updatedList = await updateList(name, listId);
+      res.status(200).json(updatedList);
+    } catch (error) {
+      res.status(500).json({ message: "Erreur interne", error });
+    }
+
+}
+
+// Supprimer une liste existe
 export const deleteList = async (req: Request, res: Response) => {
   const listId = parseInt(req.params.listId, 10);
 
