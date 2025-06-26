@@ -30,6 +30,7 @@ Content-Type: application/json
 
 ### Get user logged in data
 GET http://localhost:4000/api/me
+
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwNDA1OTYxLCJleHAiOjE3NTA0MDk1NjF9.7hTszjUlUzC44ZYJIMV_u2pZm-md9CZIxoUaCeksh1c
 
 
@@ -37,6 +38,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtY
 POST http://localhost:4000/api/me/list
 Content-Type: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtYWlsIjoidXNlcjJAZ21haWwuY29tIiwiaWF0IjoxNzUwMzMxNjQ2LCJleHAiOjE3NTAzMzUyNDZ9.MPHjyC-y5JhpeYumt2GJT_cVD2SAHi2KxTIQ5QYf6tk
+
 
 {
   "name": "Mes favoris3"
