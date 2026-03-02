@@ -8,7 +8,11 @@ import cors from 'cors';
 const app = express()
 
 app.use(express.json());
-app.use(cors(process.env.CORS_ORIGIN)); // todo: restrict to specific origins in production
+app.use(cors({
+  origin: 'http://localhost:5173',   // l’URL de ton front
+  methods: ['GET','POST','PUT','PATCH','DELETE','OPTIONS'],
+  allowedHeaders: ['Content-Type','Authorization'],
+})); // todo: restrict to specific origins in production
 
 app.use(express.urlencoded({ extended: true }));
 
@@ -21,6 +25,7 @@ app.get('/', (_req, res) => {
 
 // API routes
 app.use('/api', router); // access to them via /api/...
+
 
 
 export default app;
